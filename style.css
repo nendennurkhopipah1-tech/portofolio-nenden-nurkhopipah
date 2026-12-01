@@ -1,0 +1,539 @@
+:root {
+  --terracotta: #a85643;
+  --terracotta-dark: #894232;
+  --cream-bg: #fbf8f5;
+  --cream-soft: #f3ece6;
+  --ring-inner: #d8d1c5;
+  --ink: #241b18;
+  --muted: #685b55;
+  --border: #e5d8cf;
+  --radius-card: 24px;
+  --radius-btn: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(251, 248, 245, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--terracotta);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--terracotta);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* SECTIONS & TITLES */
+.section {
+  padding: 72px 0;
+}
+
+.bg-soft {
+  background-color: var(--cream-soft);
+}
+
+.section-title {
+  font-size: 1.85rem;
+  color: var(--ink);
+  margin-bottom: 30px;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 55%;
+  height: 4px;
+  background: var(--terracotta);
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 8px;
+}
+
+/* KARTU BINGKAI MODEL TERAKOTA + GARIS TEPI (ABOUT, PROJECT, ORGANIZATION, CERTIFICATE) */
+.editorial-frame-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 28px rgba(168, 86, 67, 0.08);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.editorial-frame-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(168, 86, 67, 0.14);
+}
+
+/* ABOUT ME SHOWCASE */
+.about-showcase {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 28px;
+}
+
+.terracotta-portrait-box {
+  background-color: var(--terracotta);
+  border-radius: 22px;
+  padding: 26px 18px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.portrait-double-ring {
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--ring-inner);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.portrait-caption {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #fff5f2;
+  background: rgba(0, 0, 0, 0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.about-right h1 {
+  font-size: 2.2rem;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.about-text {
+  color: var(--muted);
+  margin-bottom: 22px;
+  text-align: justify;
+}
+
+/* CV STORAGE BOX */
+.cv-box {
+  background: var(--cream-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--terracotta);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--terracotta-dark);
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--ink);
+  border: 1px solid #d5c4b8;
+}
+
+.btn-outline:hover {
+  background-color: var(--cream-soft);
+}
+
+.cv-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* SHOWCASE CARDS (PROJECT, ORGANIZATION, CERTIFICATE) */
+.showcase-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.terracotta-banner {
+  background-color: var(--terracotta);
+  padding: 14px;
+  border-bottom: 2px solid var(--terracotta-dark);
+}
+
+.showcase-img {
+  width: 100%;
+  height: 205px;
+  display: block;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background-color: var(--ring-inner);
+}
+
+.small-banner .showcase-img {
+  height: 175px;
+}
+
+.cert-banner .cert-img-fit {
+  height: 215px;
+  object-fit: contain;
+  background-color: #ffffff;
+}
+
+.showcase-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.showcase-body h3 {
+  font-size: 1.18rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.showcase-body p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* STANDARD CARDS (EDUCATION, SKILLS, EXPERIENCE) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--terracotta);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.pill {
+  background: #f9ebe6;
+  color: var(--terracotta-dark);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tag {
+  background: var(--cream-soft);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.tag.soft {
+  background: #f9ebe6;
+  color: var(--terracotta-dark);
+}
+
+.lang-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* TIMELINE EXPERIENCE */
+.timeline {
+  border-left: 3px solid var(--terracotta);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--terracotta);
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  left: -33px;
+  top: 26px;
+}
+
+.time-badge {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.company {
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.timeline-item ul {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.timeline-item li {
+  margin-bottom: 6px;
+}
+
+/* CONTACT */
+.contact-section {
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+.contact-section .section-title {
+  color: #ffffff;
+}
+
+.contact-intro {
+  color: #d6c9c2;
+  margin-bottom: 24px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  background: #322622;
+  border: 1px solid #4b3933;
+  border-radius: 18px;
+  padding: 24px;
+  text-decoration: none;
+  color: #ffffff;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--terracotta);
+}
+
+.contact-card i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact-card.wa i { color: #22c55e; }
+.contact-card.email i { color: #f59e0b; }
+.contact-card.ig i { color: #fb7185; }
+
+.contact-card p {
+  font-size: 0.92rem;
+  color: #e7dcd6;
+  word-break: break-word;
+}
+
+/* FOOTER */
+footer {
+  background: #17100e;
+  color: #b7a69e;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.88rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .about-showcase {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about-text {
+    text-align: left;
+  }
+
+  .cv-actions {
+    justify-content: center;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-2, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--cream-bg);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
